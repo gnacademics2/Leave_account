@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7a0606"><link rel="manifest" href="manifest.json"><title>GFGC Leave Account</title>
+<style>
+:root{--m:#7a0606;--bg:#f6f4f4;--tx:#222;--card:#fff;--bd:#ddd}
+@media(prefers-color-scheme:dark){:root{--bg:#161212;--tx:#eee;--card:#231c1c;--bd:#444}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:66px}
+header{background:var(--m);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+main{padding:12px}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd)}
+nav a{flex:1;text-align:center;padding:13px 2px;font-size:13px;cursor:pointer}nav a.on{color:var(--m);font-weight:700;border-top:3px solid var(--m)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0}
+input,select,button{font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);width:100%;margin:3px 0}
+button{background:var(--m);color:#fff;border:0;width:auto;padding:9px 14px}button.s{background:#666}button.d{background:#b00}
+.r{display:flex;gap:8px;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--bd);padding:5px;text-align:left}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.g div{padding:8px 0;border-radius:6px}
+.sun{background:#fbb;color:#800}.hol{background:#fc9;color:#520}.m{position:fixed;inset:0;background:#000a;overflow:auto;padding:14px;z-index:9}small{opacity:.7}
+</style></head><body>
+<header><b>GFGC Chamarajanagar · Leave Account</b><button id="ib" style="display:none;background:#fff;color:#7a0606" onclick="ip.prompt()">Install</button></header>
+<main id="v"></main>
+<nav><a data-t="e">Entries</a><a data-t="a">Accounts</a><a data-t="c">Calendar</a><a data-t="r">Reports</a><a data-t="m">Master</a></nav>
+<script src="lib/jspdf.umd.min.js"></script><script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script>
+const K='gfgcLeaveV1',E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,9),$=s=>document.querySelector(s);
+const T=s=>Date.parse(s+'T00:00:00Z'),ds=t=>new Date(t).toISOString().slice(0,10),N=n=>n==null?'—':+(+n).toFixed(1),P=t=>!t.pool||t.pool==t.id;
+function seed(){const st='CHANDAN K|4024056;CHANDRASHEKARA A C|2294539;DEEPITHA G K|2244924;DR NEELAKANTASWAMY|1719876;DR SHALINI A|2462150;DR ASHWINI R S|1715362;DR CHINMAYA BHAT|2462127;DR MALLESHA G|2294763;DR NAGENDRA KUMAR P M|2393747;Dr SHIVAPRASAD N G|2420005;DR SHIVARAJU C D|2794295;KUMARI M C|2422238;NARAYANA C N|2244239;PALLAVI DIWAKAR ILKAL|2774979;POORNIMA V K|1409013;ROHINI J|2244328;SHOBHA J|2466476';
+const hol=[];for(let y=2028;y<=2035;y++)[['01-26','Republic Day'],['04-14','Dr. B.R. Ambedkar Jayanti'],['05-01','May Day'],['08-15','Independence Day'],['10-02','Gandhi Jayanti'],['11-01','Kannada Rajyotsava'],['12-25','Christmas']].forEach(([d,n])=>hol.push({id:uid(),d:y+'-'+d,n}));
+return{st:st.split(';').map(x=>{const[a,b]=x.split('|');return{id:uid(),name:a,kgid:b,dg:''}}),dg:['Assistant Professor','Associate Professor','Principal'].map(n=>({id:uid(),name:n})),
+lt:[['l1','Casual Leave',1,'',15],['l2','Casual Leave (First Half)',.5,'l1',0],['l3','Casual Leave (Second Half)',.5,'l1',0],['l4','Compensatory Casual Leave (CCL)',1,'',0],['l5','Restricted Holiday (RH)',1,'',2],['l6','Vacation',1,'',0]].map(([id,name,factor,pool,quota])=>({id,name,factor,pool,quota})),
+ot:['Meetings','Official Work','Training Programs','Official Visits','Inspection/Investigation','Exam Duty/ Evaluation Duty','Election Duty','Special Government Drives','Conference/Workshop','Inspection/Night Inspection','Sports Duty'].map((name,i)=>({id:'o'+i,name,quota:0})),hol,ent:{},en:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
+const save=()=>localStorage.setItem(K,JSON.stringify(S)),nm=(a,i)=>(S[a].find(x=>x.id==i)||{}).name||'—';
+if(!S.h27){const L=[['01-15','Makara Sankranti Festival / Uttarayana Punya Kala'],['01-26','Republic Day'],['03-06','Maha Shivaratri'],['03-10','Khutub-E-Ramzan'],['03-26','Good Friday'],['04-07','Ugadi Festival'],['04-14','Dr. B.R. Ambedkar Jayanthi'],['05-01','May Day (Labour Day)'],['05-17','Bakrid'],['06-16','Last Day of Moharam'],['09-04','Varasiddhi Vinayaka Vrata'],['09-29','Mahalaya Amavasye'],['10-02','Gandhi Jayanthi'],['10-15','Valmiki Jayanthi'],['10-28','Naraka Chaturdashi'],['10-30','Deepavali'],['11-01','Kannada Rajyosthava'],['11-16','Kanakadasa Jayanthi']];
+S.hol=S.hol.filter(h=>!h.d.startsWith('2027-')).concat(L.map(([d,n])=>({id:uid(),d:'2027-'+d,n})));S.h27=1;save()}
+let tab='e',sub='',q='',ad='',H,yr=Math.max(2027,new Date().getFullYear()),cm=new Date().getMonth(),ey=yr,eg='',ip;
+const work=t=>new Date(t).getUTCDay()!=0&&!H.has(ds(t));
+function days(f,t,y,cap='9'){let n=0;for(let x=T(f);x<=T(t);x+=864e5){const s=ds(x);if(s.startsWith(y)&&s<=cap&&work(x))n++}return n}
+const ent=(y,dg,t)=>{const z=y+'|'+dg+'|'+t.id;return z in S.ent?S.ent[z]:(t.quota||0)};
+function acc(sid,y){const p=S.st.find(x=>x.id==sid),td=ds(Date.now()),cy=td.slice(0,4),cap=y<cy?y+'-12-31':y==cy?td:'0',used={},ood={};let ld=0;
+S.en.filter(e=>e.sid==sid).forEach(e=>{if(e.kind=='O'){ood[e.tid]=(ood[e.tid]||0)+days(e.from,e.to,y);return}const t=S.lt.find(x=>x.id==e.tid);if(!t)return;const f=t.factor||1,k=t.pool||t.id;used[k]=(used[k]||0)+days(e.from,e.to,y)*f;ld+=days(e.from,e.to,y,cap)*f});
+const rows=S.lt.filter(P).map(t=>{const e=ent(y,p.dg,t),u=used[t.id]||0;return{n:t.name,en:e,u,b:e?e-u:null}}),
+orows=S.ot.map(t=>{const e=ent(y,p.dg,t),u=ood[t.id]||0;return{n:'OOD – '+t.name,en:e,u,b:e?e-u:null}}).filter(r=>r.en||r.u),wd=days(y+'-01-01',y+'-12-31',y,cap);
+return{p,rows,orows,ld,wd,worked:wd-ld,od:Object.values(ood).reduce((a,b)=>a+b,0)}}
+const fct=x=>x.kind=='O'?1:(S.lt.find(t=>t.id==x.tid)||{factor:1}).factor;
+const M={
+st:{t:'Staff',f:[{k:'name',l:'Name'},{k:'kgid',l:'KGID'},{k:'dg',l:'Designation',o:()=>[['','—'],...S.dg.map(x=>[x.id,x.name])]}],s:x=>`${x.name} (${x.kgid})`,u:x=>nm('dg',x.dg)},
+dg:{t:'Designations',f:[{k:'name',l:'Designation'}],s:x=>x.name,u:()=>''},
+lt:{t:'Leave types',f:[{k:'name',l:'Name'},{k:'factor',l:'Days counted per day (1 or 0.5)',t:'number'},{k:'pool',l:'Deduct from',o:()=>[['','Itself'],...S.lt.map(x=>[x.id,x.name])]},{k:'quota',l:'Default yearly total (0 = no limit)',t:'number'}],s:x=>x.name,u:x=>`Total ${x.quota||'no limit'} · counts ${x.factor}${x.pool&&x.pool!=x.id?' · from '+nm('lt',x.pool):''}`},
+ot:{t:'OOD types',f:[{k:'name',l:'Name'},{k:'quota',l:'Default yearly total (0 = no limit)',t:'number'}],s:x=>x.name,u:x=>'Total '+(x.quota||'no limit')},
+hol:{t:'Holidays',f:[{k:'d',l:'Date',t:'date'},{k:'n',l:'Holiday'}],s:x=>x.n,u:x=>x.d},
+en:{t:'Leave / OOD entries',f:[{k:'sid',l:'Staff',o:()=>S.st.map(s=>[s.id,s.name+' ('+s.kgid+')'])},{k:'kind',l:'Kind',o:()=>[['L','Leave'],['O','OOD']]},{k:'tid',l:'Type',o:v=>(v.kind=='O'?S.ot:S.lt).map(x=>[x.id,x.name])},{k:'from',l:'From',t:'date'},{k:'to',l:'To',t:'date'},{k:'note',l:'Remarks'}],
+s:x=>`${nm('st',x.sid)} — ${nm(x.kind=='O'?'ot':'lt',x.tid)}`,u:x=>`${x.from} → ${x.to} · ${N(days(x.from,x.to,'')*fct(x))} day(s)${x.note?' · '+x.note:''}`}};
+function form(t,f,v,ok){const m=document.createElement('div');m.className='m';document.body.append(m);
+const rd=()=>m.querySelectorAll('[data-k]').forEach(e=>v[e.dataset.k]=e.type=='number'?+e.value:e.value);
+const draw=()=>{m.innerHTML=`<div class=c><h3>${t}</h3>${f.map(x=>{const o=x.o&&x.o(v);return`<label>${x.l}`+(o?`<select data-k=${x.k}>${o.map(p=>`<option value="${E(p[0])}" ${p[0]==v[x.k]?'selected':''}>${E(p[1])}</option>`).join('')}</select>`:`<input data-k=${x.k} type="${x.t||'text'}" step=any value="${E(v[x.k]??'')}">`)+'</label>'}).join('')}<div class=r><button class=s id=x>Cancel</button><button id=y>Save</button></div></div>`;
+m.querySelectorAll('select').forEach(e=>e.onchange=()=>{rd();draw()});$('.m #x').onclick=()=>m.remove();$('.m #y').onclick=()=>{rd();const er=ok(v);if(er)return alert(er);m.remove();save();go()};rd()};draw()}
+function edit(k,id){const c=M[k],it=id&&S[k].find(x=>x.id==id),td=ds(Date.now());form((id?'Edit ':'Add ')+c.t,c.f,it?{...it}:k=='en'?{kind:'L',from:td,to:td}:{},v=>{
+if(k=='en'){const t=S.lt.find(x=>x.id==v.tid);if(v.kind=='L'&&t&&t.factor<1)v.to=v.from;if(!v.from||!v.to||v.to<v.from)return'Check the dates'}
+if(it)Object.assign(it,v);else S[k].push({id:uid(),...v})})}
+function del(k,id){if(!confirm('Delete this item?'))return;S[k]=S[k].filter(x=>x.id!=id);if(k=='st')S.en=S.en.filter(e=>e.sid!=id);save();go()}
+function items(k){const c=M[k];let a=S[k].filter(x=>(c.s(x)+' '+c.u(x)+(x.kgid||'')).toLowerCase().includes(q.toLowerCase()));
+if(k=='hol')a.sort((x,y)=>x.d>y.d?1:-1);if(k=='en')a.sort((x,y)=>x.from<y.from?1:-1);
+return a.map(x=>`<div class=c><div class=r><div>${E(c.s(x))}<br><small>${E(c.u(x))}</small></div><div style="white-space:nowrap"><button class=s onclick="edit('${k}','${x.id}')">Edit</button> <button class=d onclick="del('${k}','${x.id}')">Del</button></div></div></div>`).join('')||'<p><small>Nothing found</small></p>'}
+const list=k=>`<div class=r><h3>${M[k].t}</h3><button onclick="edit('${k}')">+ Add</button></div><input placeholder="Search" value="${E(q)}" oninput="q=this.value;$('#res').innerHTML=items('${k}')"><div id=res>${items(k)}</div>`;
+const yin=`<label>Calendar year<input type=number value=${yr} onchange="yr=+this.value;go()"></label>`;
+function acct(){const y=String(yr);if(ad){const a=acc(ad,y);return`<button class=s onclick="ad='';go()">← Back</button><div class=c><b>${E(a.p.name)}</b> (${a.p.kgid})<br><small>${E(nm('dg',a.p.dg))} · ${y}</small></div>${yin}<table><tr><th>Type</th><th>Total</th><th>Availed</th><th>Balance</th></tr>${[...a.rows,...a.orows].map(r=>`<tr><td>${E(r.n)}</td><td>${r.en||'—'}</td><td>${N(r.u)}</td><td>${N(r.b)}</td></tr>`).join('')}</table><div class=c>Working days (to date): <b>${a.wd}</b><br>Leave days: <b>${N(a.ld)}</b><br>OOD days: <b>${N(a.od)}</b><br>Days worked (incl. OOD): <b>${N(a.worked)}</b></div>`}
+return yin+`<input placeholder="Search staff" value="${E(q)}" oninput="q=this.value;$('#res').innerHTML=al()"><div id=res>${al()}</div>`}
+function al(){const y=String(yr);return S.st.filter(s=>(s.name+s.kgid).toLowerCase().includes(q.toLowerCase())).map(s=>{const a=acc(s.id,y);return`<div class=c onclick="ad='${s.id}';go()">${E(s.name)} (${s.kgid})<br><small>Leave ${N(a.ld)} · OOD ${N(a.od)} · Worked ${N(a.worked)} of ${a.wd}</small></div>`}).join('')}
+function cal(){const y=yr,f=new Date(Date.UTC(y,cm,1)).getUTCDay(),n=new Date(Date.UTC(y,cm+1,0)).getUTCDate();let c='';for(let i=0;i<f;i++)c+='<div></div>';
+for(let d=1;d<=n;d++){const s=ds(Date.UTC(y,cm,d));c+=`<div class="${new Date(s+'T00:00:00Z').getUTCDay()==0?'sun':H.has(s)?'hol':''}">${d}</div>`}
+const hs=S.hol.filter(h=>h.d.startsWith(y+'-'+String(cm+1).padStart(2,'0'))).sort((a,b)=>a.d>b.d?1:-1);
+return`<div class=r><button onclick="cm--;if(cm<0){cm=11;yr--}go()">‹</button><b>${new Date(Date.UTC(y,cm,1)).toLocaleString('en',{month:'long',year:'numeric',timeZone:'UTC'})}</b><button onclick="cm++;if(cm>11){cm=0;yr++}go()">›</button></div><div class=g style="margin-top:8px">${'SMTWTFS'.split('').map(x=>`<b>${x}</b>`).join('')}${c}</div><p><small>Red = Sunday · Orange = holiday · Saturdays are working days</small></p>${hs.map(h=>`<div class=c>${h.d.slice(8)} – ${E(h.n)}</div>`).join('')}`}
+const rep=()=>`<div class=c>${yin}<label>Report<select id=rm><option value=all>Consolidated (all staff)</option><option value=one>Individual</option></select></label><label>Staff (for individual)<select id=rs>${S.st.map(s=>`<option value=${s.id}>${E(s.name)} (${s.kgid})</option>`).join('')}</select></label><div class=r><button onclick="mk(0)">Download A4 PDF</button><button onclick="mk(1)">Share PDF</button></div></div>`;
+function mk(sh){const y=String(yr),one=$('#rm').value=='one',{jsPDF}=window.jspdf,d=new jsPDF({orientation:one?'p':'l',unit:'mm',format:'a4'}),W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight(),HC=[122,6,6],CN='Government First Grade College Chamarajanagar';
+d.setFont('helvetica','bold').setFontSize(15).text(CN,W/2,14,{align:'center'});d.setFontSize(11).text(`${one?'Leave / OOD Account':'Consolidated Leave / OOD Account'} - Calendar Year ${y}`,W/2,21,{align:'center'});d.setFont('helvetica','normal').setFontSize(9);let nmf='Consolidated';
+if(one){const a=acc($('#rs').value,y);nmf=a.p.name.replace(/\W+/g,'_');d.text(`${a.p.name} (KGID ${a.p.kgid})  |  ${nm('dg',a.p.dg)}`,10,28);
+d.autoTable({startY:32,head:[['Type','Total','Availed','Balance']],body:[...a.rows,...a.orows].map(r=>[r.n,r.en||'-',N(r.u),N(r.b)]),styles:{fontSize:9},headStyles:{fillColor:HC}});
+d.autoTable({startY:d.lastAutoTable.finalY+5,body:[['Working days (to date)',a.wd],['Leave days',N(a.ld)],['OOD days',N(a.od)],['Days worked (incl. OOD)',N(a.worked)]],styles:{fontSize:9},theme:'grid'});
+d.autoTable({startY:d.lastAutoTable.finalY+5,head:[['From','To','Type','Days','Remarks']],body:S.en.filter(e=>e.sid==a.p.id&&(e.from.startsWith(y)||e.to.startsWith(y))).sort((p,q)=>p.from>q.from?1:-1).map(e=>[e.from,e.to,nm(e.kind=='O'?'ot':'lt',e.tid),N(days(e.from,e.to,y)*fct(e)),e.note||'']),styles:{fontSize:9},headStyles:{fillColor:HC}})}
+else{const pl=S.lt.filter(P);d.autoTable({startY:26,head:[['#','Name (KGID)','Designation',...pl.map(t=>t.name+' (used / bal)'),'OOD','Leave','Worked']],body:S.st.map((s,i)=>{const a=acc(s.id,y);return[i+1,`${s.name} (${s.kgid})`,nm('dg',s.dg),...a.rows.slice(0,pl.length).map(r=>N(r.u)+' / '+N(r.b)),N(a.od),N(a.ld),N(a.worked)]}),styles:{fontSize:8},headStyles:{fillColor:HC}})}
+const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8).text(CN,10,Hh-6);d.text(`Page ${i} of ${n}`,W-10,Hh-6,{align:'right'})}
+out(`Leave_${nmf}_${y}.pdf`,d.output('blob'),sh)}
+async function out(name,b,sh){const C=window.Capacitor;
+if(C&&C.isNativePlatform&&C.isNativePlatform()){const data=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});const r=await C.Plugins.Filesystem.writeFile({path:name,data,directory:'CACHE'});return C.Plugins.Share.share({title:name,url:r.uri})}
+const f=new File([b],name,{type:b.type});if(sh&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:name});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+function entUI(){const rs=[...S.lt.filter(P),...S.ot],dgs=[{id:'',name:'Unassigned'},...S.dg];
+return`<button class=s onclick="sub='';go()">← Back</button><h3>Yearly entitlements</h3><small>Set total leaves/OODs per designation for a year. Blank = use default from the type.</small><label>Year<input type=number value=${ey} onchange="ey=+this.value;go()"></label><label>Designation<select onchange="eg=this.value;go()">${dgs.map(x=>`<option value="${x.id}" ${x.id==eg?'selected':''}>${E(x.name)}</option>`).join('')}</select></label><table>${rs.map(t=>{const k=ey+'|'+eg+'|'+t.id;return`<tr><td>${E(t.name)}</td><td style="width:90px"><input type=number step=.5 value="${S.ent[k]??''}" placeholder="${t.quota||0}" onchange="se('${k}',this.value)"></td></tr>`}).join('')}</table>`}
+function se(k,v){if(v==='')delete S.ent[k];else S.ent[k]=+v;save()}
+const bk=()=>`<button class=s onclick="sub='';go()">← Back</button><h3>Backup</h3><div class=c><button onclick="out('leave-backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}),1)">Export / share backup</button></div><div class=c>Restore from backup<input type=file accept=.json onchange="imp(this)"></div>`;
+function imp(i){const f=i.files[0];if(!f||!confirm('Replace all current data?'))return;f.text().then(t=>{S=JSON.parse(t);save();go()})}
+const mast=()=>sub=='ent'?entUI():sub=='bk'?bk():sub?`<button class=s onclick="sub='';q='';go()">← Back</button>`+list(sub):`<h3>Master data</h3>`+[['st','Staff'],['dg','Designations'],['lt','Leave types'],['ot','OOD types'],['hol','Holidays'],['ent','Yearly entitlements (leave / OOD totals)'],['bk','Backup & restore']].map(([k,l])=>`<div class=c onclick="sub='${k}';q='';go()">${l} ›</div>`).join('');
+const V={e:()=>list('en'),a:acct,c:cal,r:rep,m:mast};
+function go(){H=new Set(S.hol.map(h=>h.d));$('#v').innerHTML=V[tab]();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab))}
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{tab=a.dataset.t;sub='';q='';ad='';go()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#ib').style.display=''});
+if('serviceWorker' in navigator&&!window.Capacitor&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+go();
+</script></body></html>
